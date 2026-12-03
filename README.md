@@ -4,7 +4,7 @@
 
 | Плагин | Что внутри |
 |---|---|
-| `video-studio` | Монтаж говорящих роликов: `video-edit`, `video-cut`, `video-audio`, `video-look`, `video-captions`, `video-export` |
+| `video-studio` | Монтаж говорящих роликов: `video-edit`, `video-cut`, `video-audio`, `video-look`, `video-zoom`, `video-captions`, `video-export` |
 | `reels-studio` | 3D-мультики на three.js: `reels-core`, `reels-character`, `reels-theme`, `reels-scene`, `teacher-explainer` |
 | `edu-cartoon-reels` | Первая версия мультиков «учитель объясняет» (предшественник reels-studio) |
 | `reels-writing` | `reels-audience-map`, `reels-content-plan`, `reels-script-decode`, `reels-script-write`, `reels-script-review`, `threads-post-write` |

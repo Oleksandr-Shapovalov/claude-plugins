@@ -73,7 +73,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("input", type=Path, nargs="?")
     ap.add_argument("-o", "--out", type=Path)
-    ap.add_argument("--preset", default="natural", help="имя из presets/ или путь к .json")
+    ap.add_argument("--preset", default="home", help="имя из presets/ или путь к .json (по умолчанию home)")
     ap.add_argument("--look", dest="preset", help=argparse.SUPPRESS)   # старое имя флага
     ap.add_argument("--set", action="append", default=[], metavar="KEY=VALUE",
                     help="ползунок поверх пресета: contrast=8, sharpness=20, orange.saturation=-10")
