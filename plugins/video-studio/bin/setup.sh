@@ -15,7 +15,7 @@ command -v uv >/dev/null || { echo "Нет uv. Поставь: brew install uv" 
 
 mkdir -p "$HOME_DIR"
 [[ -x "$VENV/bin/python" ]] || uv venv -q --python 3.12 "$VENV"
-uv pip install -q --python "$VENV/bin/python" mlx-whisper numpy playwright
+uv pip install -q --python "$VENV/bin/python" mlx-whisper numpy playwright "opencv-python-headless<5"
 
 if [[ "${1:-}" == "--glyphs" ]]; then
   uv pip install -q --python "$VENV/bin/python" mflux "rembg[cpu]" pillow
