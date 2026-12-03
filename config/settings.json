@@ -1,0 +1,89 @@
+{
+  "model": "opus",
+  "deniedMcpServers": [
+    {
+      "serverName": "claude.ai Notion"
+    },
+    {
+      "serverName": "claude.ai NexLev"
+    },
+    {
+      "serverName": "claude.ai Figma"
+    }
+  ],
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -f '/Users/olexandrshapovalov/.claude/skills/impeccable/scripts/impeccable' ] || '/Users/olexandrshapovalov/.claude/skills/impeccable/scripts/impeccable' hook",
+            "timeout": 5,
+            "statusMessage": "Checking UI changes"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -f '/Users/olexandrshapovalov/.claude/skills/impeccable/scripts/impeccable' ] || '/Users/olexandrshapovalov/.claude/skills/impeccable/scripts/impeccable' hook",
+            "timeout": 5,
+            "statusMessage": "Preparing build session"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -f '/Users/olexandrshapovalov/.claude/skills/impeccable/scripts/impeccable' ] || '/Users/olexandrshapovalov/.claude/skills/impeccable/scripts/impeccable' hook",
+            "timeout": 30,
+            "statusMessage": "Design deep pass"
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "frontend-slides@frontend-slides": true,
+    "vercel@claude-plugins-official": false,
+    "figma@synced": false,
+    "video-studio@shapovalov-plugins": true,
+    "edu-cartoon-reels@shapovalov-plugins": true
+  },
+  "extraKnownMarketplaces": {
+    "frontend-slides": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/zarazhangrui/frontend-slides.git"
+      }
+    },
+    "shapovalov-plugins": {
+      "source": {
+        "source": "directory",
+        "path": "/Users/olexandrshapovalov/projects/own/claude-plugins"
+      }
+    }
+  },
+  "effortLevel": "high",
+  "modelSettings": {
+    "claude-sonnet-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-haiku-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
+    }
+  },
+  "theme": "dark",
+  "switchModelsOnFlag": true,
+  "description": "Impeccable design detector: immediate-tier checks after Edit/Write on UI files, full-rule deep pass on Stop."
+}

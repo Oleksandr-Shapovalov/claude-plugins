@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>captions renderer</title>
+<style>
+  /* Базовая разметка движка. Всё визуальное — в preset.css. */
+  html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+  #stage { position: relative; overflow: hidden; }
+  .backdrop { position: absolute; left: 0; right: 0; bottom: 0; pointer-events: none; opacity: var(--bd, 1); }
+  .box { position: absolute; display: flex; align-items: flex-end; justify-content: center; }
+  .phrase {
+    position: absolute; left: 0; right: 0; bottom: 0; display: none;
+    text-align: center; text-wrap: balance;
+    font-size: calc(var(--fs) * var(--fit, 1)); line-height: var(--lh, 1.1);
+  }
+  .phrase.on { display: block; }
+  .phrase.measure { display: block; visibility: hidden; }
+  .w { display: inline-block; white-space: nowrap; position: relative; transform-origin: 50% 70%; }
+  .t { display: inline-block; }
+  .t.glyphs { white-space: nowrap; }
+  .t.glyphs .g { height: var(--gh, 1.6em); width: auto; margin-right: var(--gsp, -0.08em); }
+  .t.glyphs .g:last-child { margin-right: 0; }
+</style>
+<style id="preset-css"></style>
+</head>
+<body>
+<div id="stage"><div class="backdrop"><div class="backdrop-inner"></div></div><div class="box"></div></div>
+<script>
+// Эталонные безопасные зоны для 1080x1920 (объединение TikTok/Reels/Shorts с запасом).
+const REF_W = 1080, REF_H = 1920;
+const SAFE = {
+  tiktok:    { top: 108, bottom: 320, left: 60, right: 120 },
+  reels:     { top: 210, bottom: 310, left: 0,  right: 84 },
+  shorts:    { top: 120, bottom: 300, left: 0,  right: 96 },
+  universal: { top: 220, bottom: 420, left: 60, right: 140 },
+};
+const clamp01 = x => x < 0 ? 0 : x > 1 ? 1 : x;
+const easeOut = x => 1 - Math.pow(1 - clamp01(x), 3);
+const r2 = x => Math.round(x * 100) / 100;
+
+let S = null;  // состояние после __init
+
+function cleanText(text, mode) {
+  if (mode === 'keep') return text;
+  // strip: убираем . , ; : и кавычки, оставляем ? ! … апостроф и дефис внутри слова
+  return text.replace(/[.,;:«»"“”„()]/g, '').replace(/\s+/g, ' ').trim();
+}
+
+window.__init = async function (cfg) {
+  const { captions, preset, css, width, height, platform } = cfg;
+  const W = width, H = height, sx = W / REF_W, sy = H / REF_H;
+  const z = SAFE[platform] || SAFE.universal;
+  const L = preset.layout || {}, T = Object.assign(
+    { lead: 0.04, appear: 0.12, pop: 0.28, act: 0.08, phraseFade: 0.1, linger: 0.45, backdropFade: 0.35 },
+    preset.timing || {});
+
+  document.getElementById('preset-css').textContent = css;
+  for (const href of preset.fonts || []) {
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; document.head.appendChild(l);
+    await new Promise(res => { l.onload = res; l.onerror = res; });
+  }
+  const fontReport = {};
+  for (const f of preset.fontChecks || []) {
+    try { await document.fonts.load(f, 'Привіт їжак ґанок'); } catch (e) {}
+    fontReport[f] = document.fonts.check(f, 'Привіт їжак ґанок');
+  }
+  await document.fonts.ready;
+
+  const stage = document.getElementById('stage');
+  stage.style.width = W + 'px'; stage.style.height = H + 'px';
+  const root = document.documentElement.style;
+  root.setProperty('--W', W + 'px'); root.setProperty('--H', H + 'px');
+  root.setProperty('--sx', sx); root.setProperty('--sy', sy);
+  root.setProperty('--fs', (L.fontSize || 76) * sx + 'px');
+  root.setProperty('--lh', L.lineHeight || 1.1);
+
+  const backdrop = stage.querySelector('.backdrop');
+  const bdH = (L.backdropHeight || 760) * sy;
+  backdrop.style.height = bdH + 'px';
+
+  const box = stage.querySelector('.box');
+  const x0 = (z.left + (L.sidePad || 24)) * sx, x1 = W - (z.right + (L.sidePad || 24)) * sx;
+  const bottom = (z.bottom + (L.bottomOffset || 0)) * sy;
+  const maxH = (L.maxLines || 2) * (L.lineHeight || 1.1) * (L.fontSize || 76) * sx * 1.05;
+  Object.assign(box.style, { left: x0 + 'px', width: (x1 - x0) + 'px', bottom: bottom + 'px', height: maxH + 'px' });
+  // Где текст относительно подложки — чтобы пресет мог поставить пятно/свет ровно под текст.
+  // --text-y: от верха .backdrop до центра текстового блока (≈ центр последней строки и предпоследней).
+  root.setProperty('--text-y', (bdH - bottom - maxH * 0.45) + 'px');
+  root.setProperty('--text-w', (x1 - x0) + 'px');
+
+  // Фразы и слова с таймингами
+  const phrases = captions.phrases.map(p => ({ words: p.words.filter(w => cleanText(w.text, preset.punctuation) !== '') }))
+                                  .filter(p => p.words.length);
+  phrases.forEach((p, i) => {
+    const el = document.createElement('div'); el.className = 'phrase'; el.dataset.i = i;
+    p.words.forEach((w, j) => {
+      const s = document.createElement('span');
+      s.className = 'w' + (w.emphasis ? ' is-accent' : '') + (w.class ? ' ' + w.class : '');
+      const t = document.createElement('span'); t.className = 't'; t.textContent = cleanText(w.text, preset.punctuation);
+      s.appendChild(t); el.appendChild(s);
+      if (j < p.words.length - 1) el.appendChild(document.createTextNode(' '));
+      w.el = s;
+    });
+    box.appendChild(el); p.el = el;
+  });
+
+  // Акцентные слова из картинок-букв (алфавит-спрайт пресета). Нет символа в наборе — остаётся шрифт.
+  if (cfg.glyphs) {
+    const G = cfg.glyphs, waits = [];
+    const norm = ch => ch.replace(/[ʼ’`]/g, "'");
+    for (const p of phrases) for (const w of p.words) {
+      if (!w.emphasis) continue;
+      const chars = [...norm(cleanText(w.text, preset.punctuation).toUpperCase())];
+      if (!chars.length || !chars.every(c => G.map[c])) continue;
+      const t = w.el.querySelector('.t');
+      t.textContent = ''; t.classList.add('glyphs');
+      for (const c of chars) {
+        const img = new Image();
+        img.className = 'g'; img.alt = c; img.src = G.base + G.map[c].file;
+        img.style.verticalAlign = `calc(var(--gh, 1.6em) * -${(1 - G.baseline).toFixed(4)})`;
+        t.appendChild(img); waits.push(img.decode().catch(() => {}));
+      }
+    }
+    await Promise.all(waits);
+  }
+  phrases.forEach((p, i) => {
+    const next = phrases[i + 1];
+    p.t0 = p.words[0].start - T.lead;
+    const natural = p.words[p.words.length - 1].end + T.linger;
+    p.t1 = next ? Math.min(natural, next.words[0].start - T.lead) : natural;
+    p.cut = next && (next.words[0].start - T.lead - p.t1) < 0.05;  // следующая фраза сразу — без затухания
+    p.words.forEach((w, j) => {
+      w.tIn = w.start - T.lead;
+      w.tOut = j < p.words.length - 1 ? p.words[j + 1].start - T.lead : p.t1;
+    });
+  });
+
+  // Подгонка размера: фраза не шире бокса и не больше maxLines строк
+  const lineH = (L.lineHeight || 1.1) * (L.fontSize || 76) * sx;
+  for (const p of phrases) {
+    p.el.classList.add('measure');
+    let fit = 1;
+    for (; fit > 0.55; fit -= 0.04) {
+      p.el.style.setProperty('--fit', fit.toFixed(2));
+      const tooWide = [...p.el.querySelectorAll('.w')].some(w => w.offsetWidth > (x1 - x0));
+      // число строк = число разных вертикальных позиций слов (крупный акцент не считается лишней строкой)
+      const tops = [];
+      for (const w of p.el.querySelectorAll('.w')) {
+        const c = w.offsetTop + w.offsetHeight / 2;
+        if (!tops.some(x => Math.abs(x - c) < lineH * fit * 0.5)) tops.push(c);
+      }
+      if (!tooWide && tops.length <= (L.maxLines || 2)) break;
+    }
+    p.fit = fit;
+    p.el.classList.remove('measure');
+  }
+
+  // Область, которую реально надо снимать (низ кадра): бокс с запасом под «прыжок» + подложка
+  const pad = (L.fontSize || 76) * sx * 0.8;
+  let top = Math.min(H - bdH, H - bottom - maxH - pad);
+  top = Math.max(0, Math.floor(top / 2) * 2);
+  S = { phrases, T, cur: -1 };
+  return { clip: { x: 0, y: top, width: W, height: H - top }, fonts: fontReport, phrases: phrases.length,
+           fits: phrases.map(p => r2(p.fit)) };
+};
+
+window.__seek = function (t) {
+  const { phrases, T } = S;
+  const bd = r2(easeOut(t / T.backdropFade));
+  document.getElementById('stage').style.setProperty('--bd', bd);
+  let idx = -1;
+  for (let i = 0; i < phrases.length; i++) if (t >= phrases[i].t0 && t < phrases[i].t1) { idx = i; break; }
+  if (idx !== S.cur) {
+    if (S.cur >= 0) phrases[S.cur].el.classList.remove('on');
+    if (idx >= 0) phrases[idx].el.classList.add('on');
+    S.cur = idx;
+  }
+  if (idx < 0) return 'bd' + bd;
+  const p = phrases[idx];
+  const phIn = easeOut((t - p.t0) / T.phraseFade);
+  const phOut = p.cut ? 1 : clamp01((p.t1 - t) / T.phraseFade);
+  const ph = r2(phIn * phOut);
+  p.el.style.setProperty('--ph', ph);
+  let key = idx + ':' + bd + ':' + ph;
+  for (const w of p.words) {
+    const inn = r2(easeOut((t - w.tIn) / T.appear));
+    const up = clamp01((t - w.tIn) / T.act), down = clamp01((w.tOut + T.act - t) / T.act);
+    const act = r2(t < w.tIn ? 0 : Math.min(up, t < w.tOut ? 1 : down));
+    const u = t - w.tIn;
+    const pop = r2(u > 0 && u < T.pop ? Math.sin(Math.PI * u / T.pop) : 0);
+    const st = t < w.tIn ? 'is-future' : t < w.tOut ? 'is-active' : 'is-past';
+    const e = w.el.style;
+    e.setProperty('--in', inn); e.setProperty('--act', act); e.setProperty('--pop', pop);
+    if (w.st !== st) { w.el.classList.remove('is-future', 'is-active', 'is-past'); w.el.classList.add(st); w.st = st; }
+    key += '|' + inn + ',' + act + ',' + pop + st[3];
+  }
+  return key;
+};
+</script>
+</body>
+</html>

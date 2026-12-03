@@ -1,0 +1,7 @@
+{
+  "name": "reels-writing",
+  "version": "1.0.0",
+  "description": "Тексты для рилсов и Threads: карта аудитории, контент-план, разбор чужих сценариев, написание и ревью сценариев рилсов, короткие посты в Threads.",
+  "author": { "name": "Alex Shapovalov" },
+  "keywords": ["reels", "threads", "copywriting", "content-plan", "scripts"]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "clean-minimal",
+  "description": "Редакционный минимализм: белый жирный гротеск строчными, 1–2 слова, без подложки и анимации, едва заметная тень. Субтитры сменяют друг друга без пустых промежутков.",
+  "fonts": ["https://fonts.googleapis.com/css2?family=Inter:wght@700&display=block"],
+  "fontChecks": ["700 80px Inter"],
+  "punctuation": "strip",
+  "layout": { "fontSize": 66, "lineHeight": 1.1, "maxLines": 1, "bottomOffset": 40, "sidePad": 24, "backdropHeight": 0 },
+  "timing": { "lead": 0.02, "appear": 0.001, "pop": 0, "act": 0.001, "phraseFade": 0.001, "linger": 2.0, "backdropFade": 0.001 }
+}

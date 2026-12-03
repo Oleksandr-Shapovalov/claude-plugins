@@ -1,0 +1,15 @@
+/* karaoke-card: подложка — сама карточка фразы, .backdrop не используется. */
+.backdrop-inner { display: none; }
+.phrase { width: fit-content; max-width: 100%; margin: 0 auto; box-sizing: border-box;
+  padding: 0.28em 0.55em 0.34em; border-radius: 0.42em;
+  background: rgba(14,14,18,.78); box-shadow: 0 0.2em 0.8em rgba(0,0,0,.35), inset 0 0 0 0.03em rgba(255,255,255,.12);
+  font-family: "Golos Text", sans-serif; font-weight: 700; color: #fff;
+  opacity: var(--ph); transform: translateY(calc((1 - var(--ph)) * 0.3em)) scale(calc(0.96 + 0.04 * var(--ph))); }
+.w { margin: 0 0.02em; opacity: calc(0.32 + 0.68 * var(--in)); }
+.w.is-active .t { color: #fff; }
+.w.is-future .t { color: #c9c9d1; }
+.w::after { content: ""; position: absolute; left: 0; right: 0; bottom: -0.04em; height: 0.08em; border-radius: 0.04em;
+  background: #ff8a2a; transform: scaleX(var(--act)); transform-origin: left; }
+.w.is-accent .t { font-family: Lora, serif; font-style: italic; font-weight: 700; color: #ff9a45; font-size: 1.1em; }
+.w.is-accent.is-future .t { color: #b98a63; }
+.w.is-accent::after { display: none; }

@@ -1,0 +1,14 @@
+{
+  "id": "teacher-olena",
+  "name": "Олена",
+  "builder": "humanoid",
+  "color": "#ff4f86",
+  "photo": "photo.png",
+  "params": {
+    "skin": "#f6c5a3", "hair": "#e9b85a", "hairDark": "#c9923a", "iris": "#22b0b5", "lip": "#d6646a",
+    "hairStyle": "bob", "glasses": true, "blush": true,
+    "topStyle": "halter", "top": "#6f4a3c",
+    "bottomStyle": "pants", "bottom": "#93b3cf", "bottomDark": "#6d8fad", "shoes": "#6b4430",
+    "height": 1, "build": 1, "scale": 0.8
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "reels-studio",
+  "version": "0.2.0",
+  "description": "Вертикальные 3D-мультики для Reels, Shorts и TikTok на three.js: базовый слой (биты, персонажи, темы, сцены, нарезка живого голоса, экспорт 60 fps) и форматы поверх него, первый — учитель объясняет тему.",
+  "author": { "name": "Alex Shapovalov" },
+  "keywords": ["reels", "shorts", "tiktok", "three.js", "cartoon", "explainer", "video"]
+}

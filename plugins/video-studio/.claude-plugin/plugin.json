@@ -1,0 +1,7 @@
+{
+  "name": "video-studio",
+  "version": "0.1.0",
+  "description": "Локальный монтаж говорящих вертикальных роликов для Reels, TikTok и Shorts: нарезка без пауз и дублей по расшифровке Whisper, чистый звук −14 LUFS, цветокор, динамические субтитры, экспорт с максимальным качеством для соцсетей. Бесплатно, на Mac (mlx-whisper + ffmpeg + headless Chrome).",
+  "author": { "name": "Alex Shapovalov" },
+  "keywords": ["video", "editing", "reels", "tiktok", "shorts", "captions", "whisper", "ffmpeg"]
+}

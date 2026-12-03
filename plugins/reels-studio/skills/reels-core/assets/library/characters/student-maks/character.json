@@ -1,0 +1,13 @@
+{
+  "id": "student-maks",
+  "name": "Макс",
+  "builder": "humanoid",
+  "color": "#139fd6",
+  "params": {
+    "skin": "#e8b48f", "hair": "#4a3426", "hairDark": "#2e1f16", "iris": "#5a3a22",
+    "hairStyle": "short", "glasses": false, "blush": false,
+    "topStyle": "tee", "top": "#3fa36b",
+    "bottomStyle": "shorts", "bottom": "#36507a", "bottomDark": "#273b5c", "shoes": "#f2f2f2",
+    "height": 0.9, "build": 1.0, "scale": 0.8
+  }
+}

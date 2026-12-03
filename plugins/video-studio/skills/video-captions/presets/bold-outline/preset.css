@@ -1,0 +1,13 @@
+/* bold-outline. Контракт переменных — references/presets.md */
+.backdrop-inner { position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.45) 0%, rgba(0,0,0,.18) 40%, rgba(0,0,0,0) 80%); }
+.phrase { font-family: Rubik, sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.005em;
+  color: #fff; opacity: var(--ph); }
+.w { margin: 0 0.03em; opacity: var(--in);
+  transform: scale(calc(0.7 + 0.3 * var(--in) + 0.16 * var(--pop))); }
+.t { -webkit-text-stroke: 0.11em #000; paint-order: stroke fill;
+  text-shadow: 0 0.07em 0 #000, 0 0.1em 0.25em rgba(0,0,0,.55); }
+.w.is-active .t { color: #ffe41a; }
+.w.is-accent { transform: rotate(-4deg) scale(calc(0.7 + 0.3 * var(--in) + 0.2 * var(--pop))); }
+.w.is-accent .t { color: #3dff8a; font-size: 1.14em; }
+.w.is-accent.is-active .t { color: #3dff8a; }

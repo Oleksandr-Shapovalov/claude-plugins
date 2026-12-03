@@ -1,0 +1,14 @@
+/* clean-minimal. Контракт переменных — см. references/presets.md.
+   Без анимации: фраза (1–2 слова) появляется целиком и сразу сменяется следующей.
+   Транскрибируй с --max-words 2 --max-chars 16, акценты (emphasis) не используются. */
+.backdrop-inner { display: none; }
+.phrase {
+  font-family: Inter, "Helvetica Neue", Helvetica, sans-serif; font-weight: 700;
+  letter-spacing: -0.05em; text-transform: lowercase;
+  color: #fff; opacity: var(--ph);
+}
+.w {
+  margin: 0 0.05em;
+  text-shadow: 0 0 calc(3px * var(--sx)) rgba(0, 0, 0, .16), 0 calc(1px * var(--sx)) calc(3px * var(--sx)) rgba(0, 0, 0, .16);
+}
+.w .t { color: #fff; }

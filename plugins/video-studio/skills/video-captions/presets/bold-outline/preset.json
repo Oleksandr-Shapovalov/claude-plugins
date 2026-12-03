@@ -1,0 +1,9 @@
+{
+  "name": "bold-outline",
+  "description": "Жирный Rubik капсом с чёрной обводкой, лёгкая тень снизу, активное слово жёлтое и прыгает, акцент — зелёный с наклоном.",
+  "fonts": ["https://fonts.googleapis.com/css2?family=Rubik:wght@900&display=block"],
+  "fontChecks": ["900 80px Rubik"],
+  "punctuation": "strip",
+  "layout": { "fontSize": 82, "lineHeight": 1.08, "maxLines": 2, "bottomOffset": 20, "sidePad": 24, "backdropHeight": 700 },
+  "timing": { "lead": 0.03, "appear": 0.06, "pop": 0.22, "act": 0.05, "phraseFade": 0.06, "linger": 0.35 }
+}

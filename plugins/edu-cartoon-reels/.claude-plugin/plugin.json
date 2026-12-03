@@ -1,0 +1,7 @@
+{
+  "name": "edu-cartoon-reels",
+  "version": "1.0.0",
+  "description": "Вертикальный 3D-мультик 9:16 на three.js для Reels, Shorts и TikTok: персонаж-учитель прыгает по объектам темы и объясняет каждый, голос режется по фразам и синхронизируется с анимацией, экспорт mp4 60 fps.",
+  "author": { "name": "Alex Shapovalov" },
+  "keywords": ["reels", "shorts", "tiktok", "three.js", "cartoon", "explainer"]
+}

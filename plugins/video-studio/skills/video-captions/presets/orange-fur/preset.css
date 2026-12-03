@@ -1,0 +1,40 @@
+/* orange-glow. Переменные движка: на .phrase --ph (0..1), на .w --in (появление), --act (активность), --pop (импульс 0→1→0).
+   Классы .w: is-future / is-active / is-past, is-accent — акцентное слово. Размеры — в em от --fs. */
+.backdrop-inner {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(calc(var(--text-w) * 0.58) calc(var(--fs) * 3.4) at 50% var(--text-y),
+      rgba(255,118,20,.9) 0%, rgba(255,100,12,.6) 38%, rgba(255,86,0,.22) 68%, rgba(255,80,0,0) 100%),
+    linear-gradient(to top, rgba(26,10,0,.5) 0%, rgba(26,10,0,.22) 35%, rgba(26,10,0,0) 75%);
+  filter: blur(calc(28px * var(--sx)));
+}
+.phrase {
+  font-family: Montserrat, sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em;
+  color: #fff; opacity: var(--ph);
+  transform: translateY(calc((1 - var(--ph)) * 0.15em));
+}
+.w {
+  isolation: isolate; margin: 0.03em 0.13em;
+  opacity: var(--in);
+  transform: translateY(calc((1 - var(--in)) * 0.35em)) scale(calc(0.85 + 0.15 * var(--in) + 0.06 * var(--pop)));
+  text-shadow: 0 0.04em 0 rgba(60,20,0,.55), 0 0.06em 0.22em rgba(40,12,0,.55);
+}
+.w::before {
+  content: ""; position: absolute; z-index: -1; inset: -0.02em -0.16em -0.04em;
+  border-radius: 0.22em; background: #1c0b02;
+  opacity: calc(var(--act) * 0.88);
+  transform: scale(calc(0.9 + 0.1 * var(--act)));
+}
+.w.is-active { text-shadow: none; }
+.w.is-accent .t {
+  font-family: "Playfair Display", serif; font-style: italic; font-weight: 900;
+  text-transform: none; font-size: 1.22em; letter-spacing: 0; color: #fff3d1;
+}
+.w.is-accent { transform-origin: 50% 60%; }
+.w.is-accent.is-active .t { color: #ffd27a; }
+
+/* --- Акцент из картинок-букв (glyphs/). --gh — высота спрайта, --gsp — нахлёст букв (ворс перекрывается). --- */
+.w.is-accent:has(.glyphs) { --gh: 1.75em; --gsp: -0.09em; margin: 0 0.12em;
+  transform: translateY(calc((1 - var(--in)) * 0.35em)) scale(calc(0.8 + 0.2 * var(--in) + 0.05 * var(--pop))); }
+.w.is-accent:has(.glyphs)::before { display: none; }
+.w.is-accent .t.glyphs { filter: drop-shadow(0 0.05em 0.12em rgba(60,20,0,.45)); }

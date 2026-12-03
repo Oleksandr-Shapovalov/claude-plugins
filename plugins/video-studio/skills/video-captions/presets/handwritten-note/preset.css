@@ -1,0 +1,17 @@
+/* handwritten-note */
+.backdrop-inner { position: absolute; inset: 0;
+  background: radial-gradient(calc(var(--text-w) * 0.75) calc(var(--fs) * 3.2) at 50% var(--text-y),
+    rgba(10,8,20,.62) 0%, rgba(10,8,20,.35) 55%, rgba(10,8,20,0) 100%);
+  filter: blur(calc(20px * var(--sx))); }
+.phrase { font-family: Nunito, sans-serif; font-weight: 800; color: #fff; opacity: var(--ph); }
+.w { isolation: isolate; margin: 0 0.03em; opacity: var(--in);
+  transform: translateY(calc((1 - var(--in)) * 0.5em)) rotate(calc((1 - var(--in)) * -6deg)); }
+.t { text-shadow: 0 0.05em 0.2em rgba(0,0,0,.55); }
+.w::before { content: ""; position: absolute; z-index: -1; left: -0.08em; right: -0.08em; bottom: 0.08em; height: 0.42em;
+  background: #ffd23f; opacity: .9; border-radius: 0.1em 0.3em 0.15em 0.25em;
+  transform: scaleX(var(--act)) skewX(-8deg); transform-origin: left; }
+.w.is-active .t { color: #1b1300; text-shadow: none; }
+.w.is-accent .t { font-family: Caveat, cursive; font-weight: 700; font-size: 1.5em; line-height: 0.8; color: #ffb13d;
+  text-shadow: 0 0.04em 0.18em rgba(0,0,0,.5); }
+.w.is-accent::before { background: none; border-bottom: 0.07em solid #ffb13d; height: 0; bottom: -0.02em; border-radius: 0; }
+.w.is-accent.is-active .t { color: #ffc65e; }

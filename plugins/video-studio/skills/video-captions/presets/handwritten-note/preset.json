@@ -1,0 +1,9 @@
+{
+  "name": "handwritten-note",
+  "description": "Спокойный строчный Nunito на мягком затемнении, активное слово с жёлтым маркером, акцент — рукописный Caveat крупно.",
+  "fonts": ["https://fonts.googleapis.com/css2?family=Nunito:wght@800&family=Caveat:wght@700&display=block"],
+  "fontChecks": ["800 80px Nunito", "700 80px Caveat"],
+  "punctuation": "keep",
+  "layout": { "fontSize": 66, "lineHeight": 1.2, "maxLines": 2, "bottomOffset": 10, "sidePad": 30, "backdropHeight": 820 },
+  "timing": { "lead": 0.04, "appear": 0.16, "pop": 0.3, "act": 0.1, "phraseFade": 0.14, "linger": 0.5 }
+}

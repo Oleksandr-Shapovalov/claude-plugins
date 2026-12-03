@@ -1,0 +1,9 @@
+{
+  "name": "karaoke-card",
+  "description": "Тёмная полупрозрачная карточка. Фраза видна целиком приглушённой, слова загораются по мере речи, акцент — оранжевый курсив Lora.",
+  "fonts": ["https://fonts.googleapis.com/css2?family=Golos+Text:wght@700&family=Lora:ital,wght@1,700&display=block"],
+  "fontChecks": ["700 80px \"Golos Text\"", "italic 700 80px Lora"],
+  "punctuation": "strip",
+  "layout": { "fontSize": 64, "lineHeight": 1.18, "maxLines": 2, "bottomOffset": 20, "sidePad": 40, "backdropHeight": 10 },
+  "timing": { "lead": 0.04, "appear": 0.14, "pop": 0.3, "act": 0.1, "phraseFade": 0.14, "linger": 0.5 }
+}

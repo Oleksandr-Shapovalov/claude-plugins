@@ -1,0 +1,15 @@
+{
+  "name": "Пастель",
+  "background": ["#ffd9e8", "#e9e4ff", "#c9ecff"],
+  "accent": "#7c5cff",
+  "accent2": "#ff4f86",
+  "highlight": "#ffe14d",
+  "text": "#2b2740",
+  "muted": "#8a86a6",
+  "card": { "bg": "#ffffff", "radius": 48, "shadow": "rgba(60,30,90,.28)" },
+  "pill": { "bg": "rgba(255,255,255,.9)", "text": "#4b3f8f" },
+  "palette": ["#ff4f86", "#7c5cff", "#4f5dff", "#139fd6", "#f0408f", "#ff7a14"],
+  "font": { "family": "Nunito", "google": "Nunito:wght@700;800;900" },
+  "light": { "sky": "#ffffff", "ground": "#ffc9d9", "sun": "#fff4e6", "rim": "#a8d8ff" },
+  "scene": {}
+}

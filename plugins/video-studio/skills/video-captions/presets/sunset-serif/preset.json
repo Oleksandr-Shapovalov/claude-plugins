@@ -1,0 +1,9 @@
+{
+  "name": "sunset-serif",
+  "description": "Закатный градиент (малиновый → оранжевый) снизу, тонкий Onest, акцент — огромный курсив Cormorant Garamond, журнальный вид.",
+  "fonts": ["https://fonts.googleapis.com/css2?family=Onest:wght@600&family=Cormorant+Garamond:ital,wght@1,700&display=block"],
+  "fontChecks": ["600 80px Onest", "italic 700 80px \"Cormorant Garamond\""],
+  "punctuation": "strip",
+  "layout": { "fontSize": 72, "lineHeight": 1.15, "maxLines": 2, "bottomOffset": 10, "sidePad": 30, "backdropHeight": 880 },
+  "timing": { "lead": 0.04, "appear": 0.2, "pop": 0.3, "act": 0.12, "phraseFade": 0.16, "linger": 0.5 }
+}

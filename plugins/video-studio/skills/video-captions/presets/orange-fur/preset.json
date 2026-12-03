@@ -1,0 +1,29 @@
+{
+  "name": "orange-fur",
+  "description": "Orange Glow, но акцентное слово собрано из фотореалистичных розовых меховых букв (алфавит-спрайт glyphs/, сгенерирован scripts/make_glyphs.py).",
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Playfair+Display:ital,wght@1,900&display=block"
+  ],
+  "fontChecks": [
+    "800 80px Montserrat",
+    "italic 900 80px \"Playfair Display\""
+  ],
+  "punctuation": "strip",
+  "layout": {
+    "fontSize": 74,
+    "lineHeight": 1.12,
+    "maxLines": 2,
+    "bottomOffset": 10,
+    "sidePad": 24,
+    "backdropHeight": 900
+  },
+  "timing": {
+    "lead": 0.04,
+    "appear": 0.12,
+    "pop": 0.28,
+    "act": 0.08,
+    "phraseFade": 0.1,
+    "linger": 0.45
+  },
+  "accentGlyphs": "glyphs"
+}

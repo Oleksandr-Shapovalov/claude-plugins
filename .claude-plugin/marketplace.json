@@ -1,0 +1,36 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "shapovalov-plugins",
+  "description": "Личные плагины и скиллы Alex Shapovalov для Claude Code.",
+  "owner": { "name": "Alex Shapovalov", "url": "https://github.com/Oleksandr-Shapovalov" },
+  "plugins": [
+    {
+      "name": "video-studio",
+      "description": "Локальный монтаж говорящих роликов: нарезка по расшифровке, звук, цвет, субтитры, экспорт под соцсети.",
+      "source": "./plugins/video-studio",
+      "category": "productivity",
+      "tags": ["video", "editing", "reels", "captions"]
+    },
+    {
+      "name": "reels-studio",
+      "description": "3D-мультики для Reels/Shorts на three.js: биты, персонажи, темы, сцены, формат «учитель объясняет».",
+      "source": "./plugins/reels-studio",
+      "category": "productivity",
+      "tags": ["video", "three.js", "cartoon", "reels"]
+    },
+    {
+      "name": "edu-cartoon-reels",
+      "description": "Обучающий 3D-мультик 9:16: учитель прыгает по объектам темы, голос синхронизирован с анимацией.",
+      "source": "./plugins/edu-cartoon-reels",
+      "category": "productivity",
+      "tags": ["video", "three.js", "cartoon", "education"]
+    },
+    {
+      "name": "reels-writing",
+      "description": "Сценарии рилсов и посты Threads: аудитория, контент-план, разбор, написание, ревью.",
+      "source": "./plugins/reels-writing",
+      "category": "productivity",
+      "tags": ["writing", "reels", "threads"]
+    }
+  ]
+}
