@@ -1,0 +1,5 @@
+{
+  "name": "natural",
+  "description": "Универсальный: убирает «телефонную серость», кожа естественная.",
+  "basic": {"saturation": 6, "contrast": 8, "whites": 2, "blacks": -2, "sharpness": 15, "clarity": 5}
+}

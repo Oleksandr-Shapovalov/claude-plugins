@@ -1,0 +1,9 @@
+{
+  "name": "home",
+  "description": "Домашние кадры: чуть теплее, мягкий контраст, плотнее чёрные, кожа менее оранжевая и светлее, лёгкая резкость и чёткость.",
+  "source": "Скриншот CapCut «Настройки цветокоррекции для домашних кадров»",
+  "basic": {"temperature": 10, "tint": 0, "saturation": 4, "exposure": -2, "contrast": 5,
+            "highlights": 0, "shadows": 0, "whites": 3, "blacks": -3, "brilliance": 0,
+            "sharpness": 10, "clarity": 10},
+  "hsl": {"orange": {"hue": 0, "saturation": -15, "lightness": 10}}
+}

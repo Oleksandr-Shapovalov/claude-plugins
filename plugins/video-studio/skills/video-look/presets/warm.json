@@ -1,0 +1,6 @@
+{
+  "name": "warm",
+  "description": "Уютный тёплый блог: теплее, мягкий контраст, кожа не уходит в оранжевый.",
+  "basic": {"temperature": 14, "saturation": 5, "contrast": 8, "shadows": 4, "sharpness": 15, "clarity": 5},
+  "hsl": {"orange": {"saturation": -8, "lightness": 5}}
+}

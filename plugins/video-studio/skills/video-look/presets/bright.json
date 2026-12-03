@@ -1,0 +1,6 @@
+{
+  "name": "bright",
+  "description": "Тёмная комната / недодержка: светлее, вытянутые тени, чистые белые.",
+  "basic": {"exposure": 10, "shadows": 15, "whites": 6, "contrast": 4, "saturation": 5, "brilliance": 8,
+            "sharpness": 15, "clarity": 5}
+}

@@ -1,0 +1,7 @@
+{
+  "name": "film",
+  "description": "Кино: приглушённые цвета, приподнятые чёрные, холодные синие. Для атмосферных вставок, не для крупного лица.",
+  "basic": {"saturation": -8, "contrast": 6, "highlights": -10, "blacks": 10, "temperature": 4,
+            "sharpness": 10, "clarity": 8},
+  "hsl": {"blue": {"hue": -10, "saturation": -10}, "green": {"saturation": -20}, "orange": {"saturation": -5}}
+}

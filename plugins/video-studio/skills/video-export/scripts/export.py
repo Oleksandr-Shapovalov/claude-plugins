@@ -18,10 +18,10 @@ from vstudio import media  # noqa: E402
 
 PLATFORMS = {
     # max_mb — с запасом под лимиты приложений; crf/maxrate — под визуально-без-потерь исходник
-    "universal": {"crf": 16, "maxrate": "24M", "max_mb": 280},
-    "reels": {"crf": 16, "maxrate": "24M", "max_mb": 1000},
-    "tiktok": {"crf": 17, "maxrate": "20M", "max_mb": 280},
-    "shorts": {"crf": 16, "maxrate": "24M", "max_mb": 2000},
+    "universal": {"crf": 14, "maxrate": "40M", "max_mb": 280},
+    "reels": {"crf": 14, "maxrate": "50M", "max_mb": 1000},
+    "tiktok": {"crf": 15, "maxrate": "35M", "max_mb": 280},
+    "shorts": {"crf": 13, "maxrate": "60M", "max_mb": 2000},
 }
 CHECKLIST = {
     "reels": "Instagram: Настройки → Использование данных и качество медиа → «Загружать в высшем качестве» ВКЛ. "
@@ -61,6 +61,8 @@ def main():
     ap.add_argument("--platform", choices=list(PLATFORMS), default="universal")
     ap.add_argument("--fps", default=None, help="по умолчанию как в исходнике (24/25/30/60)")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--crf", type=int, help="переопределить качество (меньше = лучше; 12 — почти без потерь)")
+    ap.add_argument("--maxrate", help="переопределить потолок битрейта, например 60M")
     a = ap.parse_args()
 
     info = media.probe(a.input)
@@ -70,7 +72,11 @@ def main():
         print(f"• {n}")
     if a.check:
         return
-    pr = PLATFORMS[a.platform]
+    pr = dict(PLATFORMS[a.platform])
+    if a.crf is not None:
+        pr["crf"] = a.crf
+    if a.maxrate:
+        pr["maxrate"] = a.maxrate
     out = a.out or a.input.with_name(f"{a.input.stem}_{a.platform}.mp4")
 
     vf = ("scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos+accurate_rnd+full_chroma_int,"
