@@ -5,7 +5,9 @@
   PY look.py IN.mov --compare 3,12,25 --preset home          — кадры ДО|ПОСЛЕ одной картинкой, без рендера
   PY look.py IN.mov -o 03_look.mov --preset home --denoise light
   PY look.py IN.mov --preset home --set contrast=8 --set orange.saturation=-10 --compare 5
+  PY look.py IN.mov --gallery 12 -o /abs/work/choose            — один кадр во ВСЕХ пресетах, сетка с подписями
   PY look.py --list                                          — список пресетов
+  PY look.py --remember home                                 — запомнить выбор пользователя
 
 Пресет = json с ползунками CapCut (см. presets/*.json и lib/vstudio/grade.py).
 --set меняет любой ползунок поверх пресета; --save-preset NAME сохраняет получившееся как новый пресет.
@@ -17,7 +19,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "lib"))
-from vstudio import grade, media  # noqa: E402
+from vstudio import gallery, grade, media  # noqa: E402
 
 PRESETS = Path(__file__).resolve().parents[1] / "presets"
 DENOISE = {"off": None, "light": "hqdn3d=1.5:1.2:4:4", "medium": "hqdn3d=3:2.5:6:6",
@@ -37,6 +39,36 @@ def build_chain(a, preset, tmpdir: Path) -> str:
     return ",".join(f) or "null"
 
 
+def make_gallery(a, last):
+    """Один кадр пользователя во всех пресетах (+ оригинал первым), сетка с подписями."""
+    if not a.input:
+        media.die("нужно видео: look.py IN.mov --gallery 12")
+    out_dir = a.out or a.input.parent / "look_preview"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    names = sorted((p.stem for p in PRESETS.glob("*.json") if p.stem != "none"),
+                   key=lambda n: (n != last, n))
+    items = []
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        src = td / "orig.png"
+        media.run(["ffmpeg", "-v", "error", "-y", "-ss", a.gallery, "-i", a.input, "-frames:v", "1",
+                   "-vf", "scale=600:-2", src], "ffmpeg frame")
+        items.append((src, "оригинал", "без цветокора", False))
+        for n in names:
+            pr = grade.load_preset(n, PRESETS)
+            sub = td / n
+            sub.mkdir()
+            vf = build_chain(argparse.Namespace(denoise=a.denoise, lut=a.lut), pr, sub)
+            png = td / f"{n}.png"
+            media.run(["ffmpeg", "-v", "error", "-y", "-ss", a.gallery, "-i", a.input, "-frames:v", "1",
+                       "-vf", f"{vf},scale=600:-2", png], f"ffmpeg {n}")
+            items.append((png, n, pr.get("description", ""), n == last))
+        out = gallery.make_gallery(items, out_dir / "gallery_look.png", cols=4, cell_w=260,
+                                   title=f"Пресеты цвета на кадре {a.gallery} с")
+    print(f"GALLERY: {out}")
+    print("Варианты:", ", ".join(f"{i}. {it[1]}" for i, it in enumerate(items, 1)))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("input", type=Path, nargs="?")
@@ -51,14 +83,24 @@ def main():
     ap.add_argument("--save-preset", metavar="NAME", help="сохранить пресет с учётом --set в presets/NAME.json")
     ap.add_argument("--export-cube", type=Path, help="сохранить цвет пресета как .cube (для CapCut/Resolve)")
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--gallery", metavar="T", help="время кадра: картинка со всеми пресетами для выбора")
+    ap.add_argument("--remember", metavar="NAME", help="запомнить пресет как выбор пользователя по умолчанию")
     ap.add_argument("--crf", type=int, default=12)
     a = ap.parse_args()
 
+    last = gallery.load_prefs().get("look_preset")
     if a.list:
         for p in sorted(PRESETS.glob("*.json")):
             d = json.loads(p.read_text())
-            print(f"{p.stem:10s} {d.get('description', '')}")
+            print(f"{p.stem:10s} {d.get('description', '')}{'  ← в прошлый раз' if p.stem == last else ''}")
         return
+    if a.remember:
+        grade.load_preset(a.remember, PRESETS)
+        gallery.save_pref("look_preset", a.remember)
+        print(f"запомнил пресет цвета: {a.remember}")
+        return
+    if a.gallery:
+        return make_gallery(a, last)
 
     preset = grade.apply_overrides(grade.load_preset(a.preset, PRESETS), a.set)
     print(f"пресет {preset.get('name', a.preset)}: {grade.describe(preset) or 'без изменений'}", file=sys.stderr)
